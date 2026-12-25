@@ -12,6 +12,8 @@ import { SITE } from '@/lib/site';
 import { serviceClient } from '@/lib/supabase';
 import { DEFAULT_CATALOG } from './catalog-data';
 import { checklistFor } from './checklists';
+import { applyIncludes, buildItems, type ItemInput } from './items';
+import { defaultProposal, readProposal, withProposal, type ProposalDoc } from './proposal';
 import {
   computeTotals,
   dateIN,
@@ -22,8 +24,6 @@ import {
   statement,
 } from './pricing';
 import type {
-  CatalogService,
-  Period,
   PricedService,
   QuoteAddonRow,
   QuoteEventRow,
@@ -91,123 +91,12 @@ export async function getCatalog(): Promise<PricedService[]> {
   }));
 }
 
-export const defaultVariant = (svc: CatalogService) =>
-  svc.variants.find((v) => v.id === svc.defaultVariant) ?? svc.variants[0]!;
-
 /* -------------------------------------------------------------- items ---- */
+// The line-building rules live in ./items (pure, shared with the console's live preview).
+export { applyIncludes, buildItems, defaultVariant, type ItemInput } from './items';
 
-export type ItemInput = {
-  serviceId?: string;
-  variantId?: string;
-  qty?: number;
-  /** Console only: a negotiated amount. Never accepted from a public request. */
-  unitPrice?: number;
-  /** Custom lines only. */
-  name?: string;
-  unit?: string;
-  period?: Period;
-  note?: string;
-};
-
-const clampQty = (n: unknown) => Math.min(99, Math.max(1, Math.round(Number(n) || 1)));
-
-export function buildItems(
-  catalog: PricedService[],
-  inputs: ItemInput[],
-  opts: { allowOverride?: boolean; onlyActive?: boolean } = {},
-): QuoteItem[] {
-  const out: QuoteItem[] = [];
-  const seen = new Set<string>();
-  for (const [i, input] of inputs.entries()) {
-    if (input.serviceId) {
-      const svc = catalog.find((s) => s.id === input.serviceId);
-      if (!svc || (opts.onlyActive && !svc.active)) continue;
-      const variant = svc.variants.find((v) => v.id === input.variantId) ?? defaultVariant(svc);
-      const dedupe = `${svc.id}:${variant.id}`;
-      if (seen.has(dedupe)) continue;
-      seen.add(dedupe);
-      const qty = clampQty(input.qty);
-      const unitPrice =
-        opts.allowOverride && typeof input.unitPrice === 'number' && input.unitPrice >= 0
-          ? input.unitPrice
-          : variant.price;
-      out.push({
-        key: `${svc.id}-${variant.id}`,
-        kind: 'service',
-        serviceId: svc.id,
-        variantId: variant.id,
-        name: svc.name,
-        label: variant.label,
-        unit: svc.unit,
-        qty,
-        unitPrice,
-        amount: unitPrice * qty,
-        period: variant.period,
-        from: svc.from,
-        // Kept as written, tokens and all: the page fills in today's price when it
-        // is shown, so an automated quotation never carries a stale one.
-        note: input.note || svc.noteTemplate || undefined,
-        value: svc.value || undefined,
-        gov: svc.govFees
-          .filter((g) => !g.variants || g.variants.includes(variant.id))
-          .map((g) => ({
-            label: g.label,
-            amount: g.amount === null ? null : g.amount * qty,
-            per: g.per,
-            note: g.note,
-          })),
-      });
-    } else if (opts.allowOverride && input.name?.trim()) {
-      const unitPrice = Math.max(0, Number(input.unitPrice) || 0);
-      const qty = clampQty(input.qty);
-      out.push({
-        key: `custom-${i}`,
-        kind: 'custom',
-        name: input.name.trim().slice(0, 160),
-        label: '',
-        unit: input.unit?.trim().slice(0, 60) || '',
-        qty,
-        unitPrice,
-        amount: unitPrice * qty,
-        period: input.period ?? 'once',
-        from: false,
-        note: input.note?.slice(0, 300),
-      });
-    }
-  }
-  return applyIncludes(catalog, out);
-}
-
-/**
- * A service that another chosen service already includes (the deed and firm
- * PAN inside a partnership registration, GST inside a company incorporation)
- * is not a separate line: it would charge the client twice for one piece of
- * work. It is dropped, and named on the line that includes it.
- */
-export function applyIncludes(catalog: PricedService[], items: QuoteItem[]): QuoteItem[] {
-  const names = new Map(catalog.map((s) => [s.id, s.name]));
-  const included = new Set<string>();
-  for (const it of items) {
-    if (it.kind !== 'service' || !it.serviceId) continue;
-    catalog.find((s) => s.id === it.serviceId)?.includes.forEach((x) => included.add(x));
-  }
-  return items
-    .filter((it) => !(it.kind === 'service' && it.serviceId && included.has(it.serviceId)))
-    .map((it) => {
-      const svc = it.serviceId ? catalog.find((s) => s.id === it.serviceId) : undefined;
-      return svc?.includes.length
-        ? { ...it, includes: svc.includes.map((x) => names.get(x) ?? x) }
-        : it;
-    });
-}
-
-export function comboDiscount(items: QuoteItem[], s: SiteSettings['quotes']): number {
-  if (!s.comboPercent || s.comboPercent <= 0) return 0;
-  const services = items.filter((i) => i.kind === 'service' && i.period === 'once');
-  if (services.length < s.comboMinServices) return 0;
-  const once = services.reduce((n, i) => n + i.amount, 0);
-  return Math.round((once * Math.min(s.comboPercent, 30)) / 100);
-}
+export { comboDiscount } from './combo';
+import { comboDiscount } from './combo';
 
 /* ----------------------------------------------------------- screening --- */
 
@@ -368,6 +257,8 @@ export type CreateInput = {
   discount?: number;
   validDays?: number;
   allowOverride?: boolean;
+  /** The workspace passes the proposal it built; otherwise a new quotation gets the defaults. */
+  proposal?: ProposalDoc;
 };
 
 export async function createQuote(input: CreateInput): Promise<QuoteRow> {
@@ -423,7 +314,11 @@ export async function createQuote(input: CreateInput): Promise<QuoteRow> {
         enquiry_id: input.enquiryId ?? null,
         client_id: input.clientId ?? null,
         requirement: input.requirement?.slice(0, 4000) ?? null,
-        answers: (input.answers ?? {}) as never,
+        // A new quotation starts with its proposal: website development gets the launch section.
+        answers: withProposal(
+          input.answers ?? {},
+          input.proposal ?? defaultProposal(items),
+        ) as never,
         items: items as never,
         discount,
         note_to_client: input.noteToClient?.slice(0, 1500) || null,
@@ -481,6 +376,35 @@ export async function updateQuoteItems(
     .select('*')
     .single();
   if (error || !data) throw new Error(error?.message ?? 'Could not save the quotation.');
+  return data;
+}
+
+/**
+ * Saves the proposal of an existing quotation and records what changed in its
+ * own history, so a revised document always shows who changed it and when.
+ * The quote's number and creation date are never touched.
+ */
+export async function saveProposalDoc(
+  id: string,
+  doc: ProposalDoc,
+  actor: string,
+  what: string,
+): Promise<QuoteRow> {
+  const { data: q } = await db().from('quotes').select('*').eq('id', id).maybeSingle();
+  if (!q) throw new Error('Quotation not found.');
+  const prior = readProposal(q.answers);
+  const entry = { rev: q.revision, at: new Date().toISOString(), by: actor, what };
+  const next: ProposalDoc = { ...doc, history: [...(prior?.history ?? []), entry].slice(-50) };
+  const { data, error } = await db()
+    .from('quotes')
+    .update({
+      answers: withProposal(q.answers, next) as never,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', id)
+    .select('*')
+    .single();
+  if (error || !data) throw new Error(error?.message ?? 'Could not save the proposal.');
   return data;
 }
 

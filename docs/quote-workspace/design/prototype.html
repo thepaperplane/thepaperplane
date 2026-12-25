@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote workspace — design prototype (local, editable)</title>
+<style>
+/* Design tokens — the same ones the site and console use (app/globals.css). Edit here to restyle everything below. */
+:root{--ground:#fbfbf9;--surface:#fff;--sunken:#f3f3f0;--ink:#12131a;--ink2:#44464f;--ink3:#6b6d77;--accent:#1b6e92;--wash:#eef4f8;--hair:rgba(18,19,26,.1);--hair2:rgba(18,19,26,.18);--ok:#0c6a34;--bad:#a8291f;
+--serif:'IBM Plex Serif',Georgia,serif;--sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;--r:8px}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 var(--sans)}
+h1,h2,h3{margin:0;font-weight:500}.wrap{max-width:1180px;margin:0 auto;padding:48px 24px 96px}
+.lede{color:var(--ink3);max-width:60ch}.sec{margin-top:72px;border-top:1px solid var(--hair);padding-top:32px}
+.sec>h2{font:500 1.5rem var(--serif)}.kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.sw{width:116px}.sw i{display:block;height:56px;border-radius:6px;border:1px solid var(--hair)}.sw b{display:block;font-size:.8125rem;margin-top:6px}.sw span{font-size:.75rem;color:var(--ink3)}
+.type div{padding:14px 0;border-bottom:1px solid var(--hair)}.type small{color:var(--ink3);display:block;font-size:.75rem}
+.frames{display:grid;gap:40px;margin-top:28px}.frame{border:1px solid var(--hair2);border-radius:12px;background:var(--surface);overflow:hidden}
+.frame>.cap{padding:10px 16px;font-size:.75rem;color:var(--ink3);border-bottom:1px solid var(--hair);background:var(--sunken)}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:560px}.ws>main{padding:28px 32px}.ws>aside{border-left:1px solid var(--hair);background:var(--ground);padding:20px}
+.steps{display:flex;gap:4px;border-bottom:1px solid var(--hair);margin:18px 0 28px}.steps span{padding:10px 14px;font-size:.875rem;color:var(--ink3);border-bottom:2px solid transparent;margin-bottom:-1px}.steps .on{color:var(--ink);border-color:var(--ink);font-weight:500}
+.f{display:grid;gap:6px;margin-bottom:18px}.f label{font-size:.8125rem;font-weight:500}.f div{min-height:44px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--hair2);padding:10px 14px;color:var(--ink3)}
+.btn{display:inline-block;min-height:44px;line-height:44px;padding:0 18px;border-radius:var(--r);font-weight:600;font-size:.875rem}.pri{background:var(--accent);color:#fff}.qt{box-shadow:inset 0 0 0 1px var(--hair2)}
+.a4{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:18px;font-size:.625rem;line-height:1.4;color:#1c2330}.a4 h4{margin:0 0 6px;font:600 .8125rem var(--serif)}.a4 table{width:100%;border-collapse:collapse;margin:8px 0}.a4 th{text-align:left;font-size:.5625rem;letter-spacing:.06em;text-transform:uppercase;color:#4e5868;border-bottom:1px solid #1c3252;padding:3px 0}.a4 td{padding:4px 0;border-bottom:1px solid #d9dee6}.a4 .r{text-align:right}
+.rules li{margin:6px 0}code{background:var(--sunken);padding:1px 5px;border-radius:4px;font-size:.85em}
+@media(max-width:820px){.ws{grid-template-columns:1fr}.ws>aside{border-left:0;border-top:1px solid var(--hair)}}
+</style></head><body><div class="wrap">
+<p class="kicker">Design prototype · local, editable HTML</p>
+<h1 style="font:500 2.25rem/1.15 var(--serif);margin-top:8px">Quote workspace — system and key screens</h1>
+<p class="lede">This stands in for a Figma file: the Figma plan allowed the file to be created but refused every write (tool-call limit on the Starter plan), so no design exists in Figma. Everything here is plain HTML and CSS; change the tokens at the top of the file and every screen follows. It matches what was built in <code>components/admin/workspace</code>.</p>
+
+<section class="sec"><h2>Principles</h2><ul class="rules lede"><li>One decision per step; the document is always visible beside the form.</li><li>Hairlines and whitespace, not boxes. Colour only for the single action and for errors.</li><li>Serif for what the client reads and for step titles; sans for everything you operate.</li><li>Every control is at least 44px tall; every step is reachable by keyboard (Alt+←/→, Ctrl/⌘+S).</li></ul></section>
+
+<section class="sec"><h2>Colour</h2><div class="swatches">
+<div class="sw"><i style="background:#fbfbf9"></i><b>Ground</b><span>#fbfbf9</span></div><div class="sw"><i style="background:#fff"></i><b>Surface</b><span>#ffffff</span></div><div class="sw"><i style="background:#f3f3f0"></i><b>Sunken</b><span>#f3f3f0</span></div><div class="sw"><i style="background:#12131a"></i><b>Ink</b><span>#12131a</span></div><div class="sw"><i style="background:#44464f"></i><b>Ink 2</b><span>#44464f</span></div><div class="sw"><i style="background:#6b6d77"></i><b>Ink 3</b><span>#6b6d77 · 5.0:1</span></div><div class="sw"><i style="background:#1b6e92"></i><b>Accent</b><span>#1b6e92 · 5.5:1</span></div><div class="sw"><i style="background:#0c6a34"></i><b>Positive</b><span>#0c6a34</span></div><div class="sw"><i style="background:#a8291f"></i><b>Critical</b><span>#a8291f</span></div></div></section>
+
+<section class="sec"><h2>Type</h2><div class="type"><div style="font:500 2rem/1.15 var(--serif)">Display — IBM Plex Serif 500<small>Step titles, document title, totals</small></div><div style="font:600 1.0625rem var(--sans)">Heading — IBM Plex Sans 600<small>Group headings inside a step</small></div><div>Body — IBM Plex Sans 400, 15px / 1.55<small>Forms and tables</small></div><div style="font:.75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600">Kicker — 12px, tracked<small>“Step 2 of 4”</small></div></div></section>
+
+<section class="sec"><h2>Screens</h2><div class="frames">
+<div class="frame"><div class="cap">Desktop · Step 2 — Scope &amp; deliverables, live preview on the right</div><div class="ws"><main>
+<div style="display:flex;justify-content:space-between;align-items:end"><div><div class="kicker" style="color:var(--ink3)">Quotation workspace</div><h2 style="font:500 1.625rem var(--serif)">PP-Q-2612-001 <small style="font:400 .9375rem var(--sans);color:var(--ink3)">Raman Dental Care</small></h2><div style="color:var(--ink3);font-size:.8125rem">Draft · Final quotation · Unsaved changes</div></div><div><span class="btn qt">PDF</span> <span class="btn pri">Save</span></div></div>
+<div class="steps"><span>1 Client</span><span class="on">2 Scope</span><span>3 Price</span><span>4 Review</span></div>
+<div class="kicker">Step 2 of 4</div><h3 style="font:500 2rem/1.2 var(--serif);margin:4px 0 8px">Scope &amp; deliverables</h3><p class="lede">Choose what is being quoted, then say in your own words what the client gets.</p>
+<div class="f" style="margin-top:20px"><label>Section title</label><div style="color:var(--ink)">Launch, Search Visibility &amp; Handover</div></div><div class="f"><label>Item 1 — What we do</label><div style="color:var(--ink)">Connect the domain, enable HTTPS and check the site on desktop, tablet and mobile…</div></div><span class="btn qt">+ Add a row</span></main>
+<aside><div style="display:inline-flex;background:var(--sunken);border-radius:99px;padding:3px"><span style="background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.8125rem">Web proposal</span><span style="padding:6px 14px;font-size:.8125rem;color:var(--ink3)">A4 document</span></div>
+<div style="margin-top:16px"><div class="kicker">Project</div><div style="font:500 1.25rem var(--serif)">A website your patients can find and trust</div><div style="margin-top:12px;font:500 1.5rem var(--serif)">₹43,516 <small style="font:.75rem var(--sans);color:var(--ink3)">one-time</small></div></div></aside></div></div>
+
+<div class="frame"><div class="cap">A4 first page · compact scope-and-pricing, recurring kept separate, payment terms, then complete scope overleaf</div><div style="padding:24px;background:var(--sunken)"><div class="a4" style="max-width:420px;margin:auto"><h4>The Paper Plane — Quotation PP-Q-2612-001</h4><table><tr><th>What we deliver</th><th>Inclusion</th><th class="r">Charge</th></tr><tr><td>Landing page website</td><td>1 page, mobile-first</td><td class="r">₹45,000</td></tr><tr><td>Launch, Search Visibility &amp; Handover</td><td>Included — see page 2</td><td class="r">Included</td></tr><tr><td><b>One-time total</b></td><td></td><td class="r"><b>₹43,516</b></td></tr></table><h4>Recurring, separate from the total</h4><table><tr><td>Website Care Plan (AMC)</td><td class="r">₹12,000 / year</td></tr><tr><td>Domain (third party)</td><td class="r">₹1,016 / year</td></tr></table><h4>Payment terms</h4><table><tr><td>Advance 40%</td><td class="r">₹17,406</td></tr><tr><td>Design approval 40%</td><td class="r">₹17,406</td></tr><tr><td>Launch 20%</td><td class="r">₹8,704</td></tr></table></div></div></div>
+
+<div class="frame"><div class="cap">Mobile 390 · stepper becomes numbered tabs; preview opens as its own view</div><div style="padding:20px;max-width:390px;margin:auto"><div class="kicker" style="color:var(--ink3)">Quotation workspace</div><h3 style="font:500 1.5rem var(--serif)">New quotation</h3><div class="steps" style="overflow:auto"><span class="on">1 Client</span><span>2 Scope</span><span>3 Price</span><span>4 Review</span></div><div class="f"><label>Client name</label><div></div></div><div class="f"><label>Email <small style="font-weight:400;color:var(--ink3)">optional</small></label><div></div></div><span class="btn pri">Continue</span> <span class="btn qt">Preview</span></div></div>
+</div></section>
+</div></body></html>

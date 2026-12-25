@@ -68,6 +68,8 @@ const EVENT_LABEL: Record<string, string> = {
   link_generated: 'Link made live',
   link_renewed: 'Link renewed',
   edited: 'Edited by the team',
+  proposal_saved: 'Proposal saved in the workspace',
+  pdf_downloaded: 'Client downloaded the PDF',
   opened: 'Client opened the link',
   accepted: 'Accepted',
   declined: 'Declined',
@@ -159,7 +161,7 @@ export default async function QuoteDetail({
               {q.status.replace('_', ' ')}
             </Pill>
             <Link
-              href={`/admin/quotes/${q.id}/edit`}
+              href={`/admin/quotes/${q.id}/workspace`}
               className="text-ink-2 inline-flex h-10 items-center rounded-[var(--radius-md)] px-4 text-[0.875rem] font-semibold ring-1 ring-[var(--hairline-strong)] ring-inset"
             >
               Edit
@@ -189,7 +191,7 @@ export default async function QuoteDetail({
           className="bg-caution/10 text-ink mb-5 rounded-[var(--radius-md)] px-4 py-3 text-[0.875rem]"
         >
           <strong>Waiting for your approval.</strong> Nothing has been sent to the client. Use{' '}
-          <Link href={`/admin/quotes/${q.id}/edit`} className="text-accent font-semibold">
+          <Link href={`/admin/quotes/${q.id}/workspace`} className="text-accent font-semibold">
             Edit
           </Link>{' '}
           to change the services or prices, then “Send to the client” (or “Make the link live”).
@@ -252,7 +254,10 @@ export default async function QuoteDetail({
                 <p className="bg-accent-wash text-ink rounded-[var(--radius-md)] px-4 py-3">
                   <strong>The client added:</strong> {additions.map((i) => i.name).join(', ')}. They
                   saw a starting price only — set the real amount in{' '}
-                  <Link href={`/admin/quotes/${q.id}/edit`} className="text-accent font-semibold">
+                  <Link
+                    href={`/admin/quotes/${q.id}/workspace`}
+                    className="text-accent font-semibold"
+                  >
                     Edit
                   </Link>{' '}
                   before you approve.

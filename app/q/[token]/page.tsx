@@ -6,6 +6,7 @@ import { getSettings } from '@/lib/settings';
 import { loadPortfolio } from '@/lib/portfolio';
 import { loadTestimonials } from '@/lib/public-data';
 import { getAddons, getCatalog, hashIp, openQuote } from '@/lib/quotes/engine';
+import { buildProposalModel, readProposal } from '@/lib/quotes/proposal';
 import { whatsappLink } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -33,8 +34,15 @@ const WHY: Record<string, { t: string; d: string }> = {
   },
 };
 
-export default async function QuotePage({ params }: { params: Promise<{ token: string }> }) {
+export default async function QuotePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ style?: string }>;
+}) {
   const { token } = await params;
+  const { style } = await searchParams;
   const h = await headers();
   const access = await openQuote(token, {
     ipHash: hashIp(clientIp(new Request('http://x', { headers: h }))),
@@ -73,8 +81,29 @@ export default async function QuotePage({ params }: { params: Promise<{ token: s
     loadPortfolio().catch(() => []),
     loadTestimonials().catch(() => []),
   ]);
+  // A quotation made with the workspace carries a proposal; older ones do not and look as they always did.
+  const doc = readProposal(q.answers);
+  const proposal = doc
+    ? buildProposalModel({
+        quote: q,
+        catalog,
+        doc,
+        addons,
+        taxNote: settings.quotes.taxNote,
+        company: { name: 'The Paper Plane' },
+      })
+    : null;
+  const view: 'web' | 'a4' = style === 'a4' ? 'a4' : style === 'web' ? 'web' : (doc?.output ?? 'web');
+  const base = `/q/${q.token}`;
   return (
     <QuoteView
+      proposal={proposal}
+      view={view}
+      links={
+        proposal
+          ? { web: `${base}?style=web`, a4: `${base}?style=a4`, pdf: `/api/quotes/${q.token}/pdf` }
+          : undefined
+      }
       quote={q}
       addons={addons}
       catalog={catalog}

@@ -59,6 +59,13 @@ const nextConfig = {
       { protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' },
     ],
   },
+  // pdfkit reads its own data files at run time; leave it out of the bundle.
+  serverExternalPackages: ['pdfkit'],
+  // The PDF fonts are read from disk by the quotation PDF routes.
+  outputFileTracingIncludes: {
+    '/api/quotes/**': ['./lib/quotes/fonts/**'],
+    '/api/admin/quotes/**': ['./lib/quotes/fonts/**'],
+  },
   experimental: {
     serverActions: {
       // Uploads (CVs, client documents, captures) go through server actions.

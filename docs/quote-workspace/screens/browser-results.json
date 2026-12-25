@@ -1,0 +1,487 @@
+[
+  {
+    "name": "workspace blank loads · 360",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 1 · 360",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "website service adds the Launch section by default · 360",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 2 · 360",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "editing a price updates the total · 360",
+    "pass": true,
+    "detail": "One-time subtotal ₹52,500 Discount (₹) One-time total ₹52,500"
+  },
+  {
+    "name": "no horizontal scroll · step 3 · 360",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "review flags payment that is not 100% · 360",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "live preview shows the total · 360",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "A4 preview has scope, payment, signature · 360",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no console errors · workspace · 360",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "workspace blank loads · 390",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 1 · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "website service adds the Launch section by default · 390",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 2 · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "editing a price updates the total · 390",
+    "pass": true,
+    "detail": "One-time subtotal ₹52,500 Discount (₹) One-time total ₹52,500"
+  },
+  {
+    "name": "no horizontal scroll · step 3 · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "review flags payment that is not 100% · 390",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "live preview shows the total · 390",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "A4 preview has scope, payment, signature · 390",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no console errors · workspace · 390",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "axe · workspace review step · 390",
+    "pass": true,
+    "detail": "0 minor/moderate note(s)"
+  },
+  {
+    "name": "workspace blank loads · 768",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 1 · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "website service adds the Launch section by default · 768",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 2 · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "editing a price updates the total · 768",
+    "pass": true,
+    "detail": "One-time subtotal ₹52,500 Discount (₹) One-time total ₹52,500"
+  },
+  {
+    "name": "no horizontal scroll · step 3 · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "review flags payment that is not 100% · 768",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "live preview shows the total · 768",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "A4 preview has scope, payment, signature · 768",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no console errors · workspace · 768",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "workspace blank loads · 1024",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 1 · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "website service adds the Launch section by default · 1024",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 2 · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "editing a price updates the total · 1024",
+    "pass": true,
+    "detail": "One-time subtotal ₹52,500 Discount (₹) One-time total ₹52,500"
+  },
+  {
+    "name": "no horizontal scroll · step 3 · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "review flags payment that is not 100% · 1024",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "live preview shows the total · 1024",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "A4 preview has scope, payment, signature · 1024",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no console errors · workspace · 1024",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "workspace blank loads · 1440",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 1 · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "website service adds the Launch section by default · 1440",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no horizontal scroll · step 2 · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "editing a price updates the total · 1440",
+    "pass": true,
+    "detail": "One-time subtotal ₹52,500 Discount (₹) One-time total ₹52,500"
+  },
+  {
+    "name": "no horizontal scroll · step 3 · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "review flags payment that is not 100% · 1440",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "live preview shows the total · 1440",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "A4 preview has scope, payment, signature · 1440",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "no console errors · workspace · 1440",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "axe · workspace review step · 1440",
+    "pass": true,
+    "detail": "0 minor/moderate note(s)"
+  },
+  {
+    "name": "Alt+→ moves to the next step",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Alt+← moves back",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "stepper works from the keyboard",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "email format error shown",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "saving with an invalid form is refused with a reason",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "new website quote: Launch section present",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "non-website quote: no Launch section",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "legacy quote: says it is untouched and has no Launch section",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "accepted quote is locked (read-only form, save disabled)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "client newWebsiteFinal/web: no page-level horizontal scroll · 360",
+    "pass": true,
+    "detail": "overflow 1px"
+  },
+  {
+    "name": "client newWebsiteFinal/a4: no page-level horizontal scroll · 360",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteAutomated/web: no page-level horizontal scroll · 360",
+    "pass": true,
+    "detail": "overflow 1px"
+  },
+  {
+    "name": "client legacy/web: no page-level horizontal scroll · 360",
+    "pass": true,
+    "detail": "overflow 1px"
+  },
+  {
+    "name": "client long/a4: no page-level horizontal scroll · 360",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "no console errors · client · 360",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "client newWebsiteFinal/web: no page-level horizontal scroll · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteFinal/a4: no page-level horizontal scroll · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteAutomated/web: no page-level horizontal scroll · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client legacy/web: no page-level horizontal scroll · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client long/a4: no page-level horizontal scroll · 390",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "no console errors · client · 390",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "client newWebsiteFinal/web: no page-level horizontal scroll · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteFinal/a4: no page-level horizontal scroll · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteAutomated/web: no page-level horizontal scroll · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client legacy/web: no page-level horizontal scroll · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client long/a4: no page-level horizontal scroll · 768",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "no console errors · client · 768",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "client newWebsiteFinal/web: no page-level horizontal scroll · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteFinal/a4: no page-level horizontal scroll · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteAutomated/web: no page-level horizontal scroll · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client legacy/web: no page-level horizontal scroll · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client long/a4: no page-level horizontal scroll · 1024",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "no console errors · client · 1024",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "client newWebsiteFinal/web: no page-level horizontal scroll · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteFinal/a4: no page-level horizontal scroll · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client newWebsiteAutomated/web: no page-level horizontal scroll · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client legacy/web: no page-level horizontal scroll · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "client long/a4: no page-level horizontal scroll · 1440",
+    "pass": true,
+    "detail": "overflow 0px"
+  },
+  {
+    "name": "no console errors · client · 1440",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "web proposal shows story, launch table, payment terms, price",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "switching to the A4 style keeps the same quote (same total)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "axe · client A4 view",
+    "pass": true,
+    "detail": "2 minor/moderate note(s): landmark-unique, page-has-heading-one"
+  },
+  {
+    "name": "axe · client web view",
+    "pass": true,
+    "detail": "1 minor/moderate note(s): heading-order"
+  },
+  {
+    "name": "legacy client page has no style switch and no Launch section",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "print: site header and preview notes are hidden",
+    "pass": true,
+    "detail": "[true,true]"
+  }
+]

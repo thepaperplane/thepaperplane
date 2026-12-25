@@ -105,6 +105,11 @@ export type QuoteItem = {
   addedByClient?: boolean;
   /** The lowest and highest starting price across the options of a client-added line. */
   range?: { min: number; max: number };
+  /**
+   * How a recurring line is described on a proposal: our annual maintenance (AMC), or a
+   * third-party cost we pass on. Untagged lines fall back to the catalogue's own rules.
+   */
+  tag?: 'amc' | 'thirdparty';
 };
 
 /**
